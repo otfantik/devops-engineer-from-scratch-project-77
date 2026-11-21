@@ -1,0 +1,18 @@
+---
+- name: Create Upmon ping script
+  ansible.builtin.copy:
+    dest: /usr/local/bin/upmon_ping.sh
+    mode: '0755'
+    content: |
+      #!/bin/bash
+      if curl -fsS -m 10 https://project77.techease.ru/ > /dev/null; then
+          curl -fsS -m 10 --retry 3 -o /dev/null https://upmon.net/cbce941e-5a06-427f-aaa2-0d10d5fa11b4
+      fi
+
+- name: Setup cron job for Upmon (only on web-1)
+  ansible.builtin.cron:
+    name: "Upmon heartbeat"
+    minute: "*/5"
+    job: "/usr/local/bin/upmon_ping.sh"
+    user: "ubuntu"
+  when: inventory_hostname == "web-1"

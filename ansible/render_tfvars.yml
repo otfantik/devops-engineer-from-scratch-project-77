@@ -1,0 +1,25 @@
+---
+- name: Render terraform secrets.auto.tfvars and backend.hcl
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars_files:
+    - secrets.yml
+  tasks:
+    - name: Ensure terraform directory exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../terraform"
+        state: directory
+        mode: "0755"
+
+    - name: Render secrets.auto.tfvars
+      ansible.builtin.template:
+        src: templates/secrets.auto.tfvars.j2
+        dest: "{{ playbook_dir }}/../terraform/secrets.auto.tfvars"
+        mode: "0600"
+
+    - name: Render backend.hcl
+      ansible.builtin.template:
+        src: templates/backend.hcl.j2
+        dest: "{{ playbook_dir }}/../terraform/backend.hcl"
+        mode: "0600"

@@ -1,0 +1,9 @@
+---
+app_image: "traefik/whoami"
+app_container_name: "whoami"
+app_port: 80
+docker_packages:
+  - docker.io
+
+datadog_site: "datadoghq.eu"
+datadog_api_key: "{{ vault_datadog_api_key }}"

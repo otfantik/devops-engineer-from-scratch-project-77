@@ -1,0 +1,18 @@
+# Ansible
+ansible/.vault_pass
+ansible/sa-key.json
+ansible/secrets.yml
+ansible/roles/datadog.datadog/
+ansible/*.retry
+
+# Terraform
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/tfplan
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/secrets.auto.tfvars
+terraform/backend.hcl
+
+# OS
+.DS_Store

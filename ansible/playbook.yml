@@ -1,0 +1,16 @@
+---
+- name: Prepare and deploy application
+  hosts: web
+  become: true
+  gather_facts: true
+  
+  vars_files:
+    - secrets.yml
+
+  roles:
+    - role: docker
+      tags: [docker, prepare]
+    - role: app
+      tags: [app, deploy]
+    - role: datadog.datadog
+      tags: [monitoring]

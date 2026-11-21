@@ -1,0 +1,19 @@
+---
+- name: Remove legacy container if exists
+  community.docker.docker_container:
+    name: "{{ app_container_name }}_legacy"
+    state: absent
+  ignore_errors: true
+
+- name: Run application container
+  community.docker.docker_container:
+    name: "{{ app_container_name }}"
+    image: "{{ app_image }}"
+    state: started
+    restart_policy: always
+    ports:
+      - "{{ app_port }}:80"
+    pull: true
+- name: Setup Upmon monitoring
+  ansible.builtin.import_tasks: upmon.yml
+  tags: [upmon, monitoring]
