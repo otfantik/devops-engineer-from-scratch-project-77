@@ -92,10 +92,13 @@ resource "yandex_compute_instance" "web" {
   name        = "${local.project}-web-${count.index + 1}"
   platform_id = "standard-v3"
   zone        = var.yc_zone
+  allow_stopping_for_update  = true
 
   resources {
     cores  = var.vm_cores
     memory = var.vm_memory
+    core_fraction = var.vm_core_fraction
+
   }
 
   boot_disk {

@@ -61,3 +61,14 @@ variable "datadog_app_key" {
   type      = string
   sensitive = true
 }
+
+variable "vm_core_fraction" {
+  type        = number
+  description = "Guaranteed vCPU share"
+  default     = 20
+}
+
+variable "certificate_id" {
+  type        = string
+  description = "Yandex Certificate Manager Certificate ID"
+}

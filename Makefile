@@ -37,7 +37,7 @@ output:
 	cd $(TERRAFORM_DIR) && terraform output
 
 deps:
-	cd $(ANSIBLE_DIR) && ansible-galaxy collection install -r requirements.yml
+	cd $(ANSIBLE_DIR) && ansible-galaxy install -r requirements.yml
 
 ping:
 	cd $(ANSIBLE_DIR) && ansible all -m ping

@@ -101,8 +101,7 @@ resource "yandex_alb_load_balancer" "web" {
 
     tls {
       default_handler {
-        certificate_ids = ["fpqkhcplpuh13qd6dpqn"]
-
+        certificate_ids = [var.certificate_id]
         http_handler {
           http_router_id = yandex_alb_http_router.web.id
         }
