@@ -7,7 +7,7 @@
   vars_files:
     - secrets.yml
 
-    roles:
+  roles:
     - role: geerlingguy.docker
       tags: [docker, prepare]
     - role: app

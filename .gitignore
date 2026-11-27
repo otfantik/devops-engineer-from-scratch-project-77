@@ -8,7 +8,7 @@ ansible/*.retry
 terraform/.terraform/
 terraform/.terraform.lock.hcl
 terraform/tfplan
-terraform/*.tfstate
+*.tfstate
 terraform/*.tfstate.backup
 terraform/secrets.auto.tfvars
 terraform/backend.hcl
